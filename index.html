@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-region-endpoint="https://matchrounds-telegram.match-planner.workers.dev/region">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Organize amateur matches with round robin schedules, doubles player rotations and knockout brackets. Set up your event, check the draw and share with players.">
+  <meta name="theme-color" content="#291c2d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MatchRounds">
+  <meta property="og:title" content="Match &amp; Tournament Schedule Generator">
+  <meta property="og:description" content="Organize amateur matches with round robin schedules, doubles player rotations and knockout brackets. Set up your event, check the draw and share with players.">
+  <link rel="canonical" href="https://dimaershov.github.io/matchrounds-site/">
+  <meta property="og:url" content="https://dimaershov.github.io/matchrounds-site/">
+  <title>Match &amp; Tournament Schedule Generator | MatchRounds</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MatchRounds","url":"https://dimaershov.github.io/matchrounds-site/"}</script>
+  <link rel="icon" type="image/svg+xml" href="/matchrounds-site/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/matchrounds-site/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" sizes="180x180" href="/matchrounds-site/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/matchrounds-site/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/matchrounds-site/icon-512.png">
+  <meta property="og:image" content="https://dimaershov.github.io/matchrounds-site/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MatchRounds — round robin and rotating partners, ready to share with your players">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/matchrounds-site/styles.css?v=3831ba4204a8">
+  <script type="module" src="/matchrounds-site/app.js?v=3831ba4204a8"></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="shell head-inner">
+      <a class="brand" href="/matchrounds-site/"><span class="brand-mark" aria-hidden="true"></span>MatchRounds</a>
+      <div class="head-actions">
+        <a class="ios-app-desktop" href="https://apps.apple.com/app/id6834881090" target="_blank" rel="noopener noreferrer">iOS app</a>
+      </div>
+    </div>
+  </header>
+  <div class="ios-app-promo shell"><a class="ios-app-mobile" href="https://apps.apple.com/app/id6834881090" target="_blank" rel="noopener noreferrer">Download iOS app</a></div>
+  <aside class="ad-rail ad-rail-left" aria-label="Advertisement"><span>Advertisement</span></aside>
+  <aside class="ad-rail ad-rail-right" aria-label="Advertisement"><span>Advertisement</span></aside>
+  <main class="shell">
+    <h1 id="page-title">Match &amp; Tournament Schedule Generator</h1>
+    <p class="page-intro">Create a doubles rotation, round robin schedule or knockout bracket. Set your courts and times, then share the draw.</p>
+    <section class="format-chooser" aria-labelledby="format-choice-title">
+    <h2 id="format-choice-title">How are you playing?</h2>
+    <div class="format-grid">
+      <a class="format-card" href="/matchrounds-site/?format=round-robin#setup" data-select-format="round-robin">
+        <span class="format-card-title">Round robin</span>
+        <span>Everyone plays everyone. For singles or fixed teams.</span>
+      </a>
+      <a class="format-card" href="/matchrounds-site/?format=rotation#setup" data-select-format="rotation">
+        <span class="format-card-title">Player rotation</span>
+        <span>Switch partners and opponents. Fit doubles into your booking.</span>
+      </a>
+      <a class="format-card" href="/matchrounds-site/tournament-bracket-generator/">
+        <span class="format-card-title">Playoff bracket</span>
+        <span>Winners advance to the next round.</span>
+      </a>
+      <div class="format-card format-card-upcoming">
+        <span class="format-card-title">Group stage + playoffs</span>
+        <span>Play in groups, then advance to a knockout bracket.</span>
+        <span class="format-availability">Coming later</span>
+      </div>
+    </div>
+  </section>
+    <ol class="step-progress" aria-label="Schedule setup">
+      <li aria-current="step"><span class="step-number" aria-hidden="true">1</span>Players</li><li><span class="step-number" aria-hidden="true">2</span>Settings</li><li><span class="step-number" aria-hidden="true">3</span>Schedule</li>
+    </ol>
+    <div class="workspace wizard">
+      <section class="panel setup" id="setup">
+        <form id="setup-form" novalidate data-example="[&quot;Lucy&quot;,&quot;Alex&quot;,&quot;Maya&quot;,&quot;Sam&quot;,&quot;Sara&quot;]">
+          
+          <div id="participants-step" class="step-fields">
+            <h2 id="participants-title" tabindex="-1">Players and teams</h2>
+            <p id="names-hint" class="step-hint">One player or team per line.</p>
+            
+          <div class="names">
+            <label id="names-label" for="names" class="sr-only">Players or teams</label>
+            <textarea id="names" name="names" rows="5" maxlength="1200" aria-describedby="names-hint" required></textarea>
+            
+          </div>
+          </div>
+          <div id="settings-step" class="step-fields" hidden>
+            <h2 id="settings-title" tabindex="-1">Match settings</h2>
+            
+          <fieldset class="mode" aria-describedby="format-hint">
+            <legend class="sr-only">Format</legend>
+            <div class="mode-options">
+              <label><input type="radio" name="mode" value="rotation" checked><span>Rotating doubles</span></label>
+              <label><input type="radio" name="mode" value="round-robin"><span>Round robin</span></label>
+            </div>
+            <p id="format-hint" class="step-hint">Doubles with a new partner each round. 4 or more players.</p>
+          </fieldset>
+          <div class="settings">
+            <label class="field" for="courts"><span>Courts</span><input id="courts" name="courts" type="number" min="1" max="8" value="1" required></label>
+            <details id="timing" class="timing">
+              <summary>Timing<span id="timing-summary">18:00 · 15 min/match</span></summary>
+              <div class="fields">
+                <label class="field" for="start"><span>Start time</span><input id="start" name="start" type="time" value="18:00" required></label>
+                <label class="field" for="total"><span>Booking (min)</span><input id="total" name="total" type="number" min="1" max="480" value="90" required></label>
+                <label class="field" for="match"><span>Match (min)</span><input id="match" name="match" type="number" min="3" max="120" value="15" required></label>
+                <label class="field" for="pause"><span>Break (min)</span><input id="pause" name="pause" type="number" min="0" max="60" value="0" required></label>
+              </div>
+            </details>
+          </div>
+          </div>
+          <p id="form-error" class="notice" role="alert" hidden></p>
+          <div class="step-actions">
+            <button id="step-submit" class="button button-primary" type="submit">Continue</button>
+            <button id="example" class="example-button" type="button">Try an example</button>
+            <button id="back" class="example-button" type="button" hidden>Back</button>
+          </div>
+        </form>
+      </section>
+      <section class="panel results" id="results" aria-labelledby="results-title" hidden>
+        <div class="results-head">
+          <div><h2 id="results-title" tabindex="-1">Schedule</h2><p id="results-summary" class="step-hint"></p></div>
+        </div>
+        <p id="booking-note" class="notice" role="status" hidden></p>
+        <section id="rotation-check" class="rotation-check" hidden></section>
+        <div class="share-actions">
+          <button id="copy" class="button button-copy" type="button" disabled><span class="copy-icon" aria-hidden="true"></span>Copy for WhatsApp</button>
+          <button id="share-telegram" class="button button-copy" type="button" disabled>Share to Telegram</button>
+          <button id="send-telegram-bot" class="button button-copy" type="button" data-endpoint="https://matchrounds-telegram.match-planner.workers.dev/exports" disabled>Send to Telegram bot</button>
+        </div>
+        <p id="copy-note" class="notice" role="status" hidden></p>
+        <div id="telegram-bot-export" hidden><p id="telegram-bot-note" class="notice" role="status"></p><a id="telegram-bot-link" class="button button-copy" target="_blank" rel="noopener noreferrer" hidden>Open bot in Telegram</a></div>
+        <textarea id="copy-text" class="copy-text" rows="6" aria-label="Schedule to copy" readonly hidden></textarea>
+        <button id="edit-setup" class="example-button" type="button">Edit settings</button>
+        <div id="rounds" class="rounds"></div>
+        <details id="play-counts"><summary>Matches per participant</summary><ul id="counts"></ul></details>
+      </section>
+    </div>
+    
+    
+    <nav class="guide related-guides" aria-labelledby="related-guides-title">
+      <h2 id="related-guides-title">Explore schedules</h2>
+      <ul class="examples"><li><a href="/matchrounds-site/padel-5-players/">Padel Americano for 5 Players</a></li><li><a href="/matchrounds-site/pickleball-7-players/">Pickleball Rotation for 7 Players</a></li><li><a href="/matchrounds-site/badminton-two-courts/">Badminton Schedule for Two Courts</a></li><li><a href="/matchrounds-site/6-team-round-robin/">6-Team Round Robin Schedule</a></li><li><a href="/matchrounds-site/tennis-doubles-rotation/">Tennis Doubles Rotation Schedule</a></li><li><a href="/matchrounds-site/table-tennis-round-robin/">Table Tennis Round Robin Schedule</a></li><li><a href="/matchrounds-site/squash-round-robin/">Squash Round Robin Schedule</a></li><li><a href="/matchrounds-site/volleyball-round-robin/">Volleyball Round Robin Schedule</a></li></ul>
+    </nav>
+    <section class="guide ad-grid" aria-label="Advertisement">
+    <div class="ad-slot ad-slot-1" aria-label="Advertisement, 300 by 250 pixels"><span class="ad-label">Advertisement</span><span class="ad-size">300 × 250</span></div><div class="ad-slot ad-slot-2" aria-label="Advertisement, 300 by 250 pixels"><span class="ad-label">Advertisement</span><span class="ad-size">300 × 250</span></div><div class="ad-slot ad-slot-3" aria-label="Advertisement, 300 by 250 pixels"><span class="ad-label">Advertisement</span><span class="ad-size">300 × 250</span></div>
+  </section>
+    <noscript><p class="notice">Enable JavaScript to generate a schedule.</p></noscript>
+  </main>
+  <footer class="shell privacy">
+    <div class="privacy-actions">
+      <nav class="site-info-links" aria-label="Site information"><a href="/matchrounds-site/privacy/">Privacy Policy</a><a href="/matchrounds-site/support/">Support</a></nav>
+      <button class="example-button" id="analytics-preferences" type="button" aria-haspopup="dialog" aria-controls="analytics-settings" hidden>Cookie settings</button>
+    </div>
+  </footer>
+  <dialog class="cookie-dialog" id="analytics-settings" aria-labelledby="analytics-title" aria-describedby="analytics-description">
+    <button class="cookie-close" id="decline-analytics" type="button" aria-label="Reject cookies and close"><span aria-hidden="true">×</span></button>
+    <h2 id="analytics-title" tabindex="-1" autofocus>Analytics cookies</h2>
+    <p id="analytics-description">We use Google Analytics cookies to measure visits and usage. Allow cookies to use the schedule generator. You can change your choice in Cookie settings.</p>
+    <button class="button button-copy" id="allow-analytics" type="button">Allow cookies</button>
+    <nav class="site-info-links" aria-label="Site information"><a href="/matchrounds-site/privacy/">Privacy Policy</a><a href="/matchrounds-site/support/">Support</a></nav>
+  </dialog>
+  <dialog class="cookie-dialog" id="analytics-required" aria-labelledby="analytics-required-title" aria-describedby="analytics-required-description">
+    <h2 id="analytics-required-title" tabindex="-1" autofocus>Cookies required</h2>
+    <p id="analytics-required-description">Allow Google Analytics cookies to use the schedule generator.</p>
+    <button class="button button-copy" id="allow-analytics-and-continue" type="button">Allow cookies</button>
+    <nav class="site-info-links" aria-label="Site information"><a href="/matchrounds-site/privacy/">Privacy Policy</a><a href="/matchrounds-site/support/">Support</a></nav>
+  </dialog>
+</body>
+</html>

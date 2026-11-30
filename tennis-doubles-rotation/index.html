@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-region-endpoint="https://matchrounds-telegram.match-planner.workers.dev/region">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Schedule eight tennis players across two doubles courts. In seven rounds, every partnership appears once.">
+  <meta name="theme-color" content="#291c2d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MatchRounds">
+  <meta property="og:title" content="Tennis Doubles Rotation Schedule Generator">
+  <meta property="og:description" content="Schedule eight tennis players across two doubles courts. In seven rounds, every partnership appears once.">
+  <link rel="canonical" href="https://dimaershov.github.io/matchrounds-site/tennis-doubles-rotation/">
+  <meta property="og:url" content="https://dimaershov.github.io/matchrounds-site/tennis-doubles-rotation/">
+  <title>Tennis Doubles Rotation Schedule Generator | MatchRounds</title>
+  
+  <link rel="icon" type="image/svg+xml" href="/matchrounds-site/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/matchrounds-site/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" sizes="180x180" href="/matchrounds-site/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/matchrounds-site/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/matchrounds-site/icon-512.png">
+  <meta property="og:image" content="https://dimaershov.github.io/matchrounds-site/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MatchRounds — round robin and rotating partners, ready to share with your players">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/matchrounds-site/styles.css?v=3831ba4204a8">
+  <script type="module" src="/matchrounds-site/app.js?v=3831ba4204a8"></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="shell head-inner">
+      <a class="brand" href="/matchrounds-site/"><span class="brand-mark" aria-hidden="true"></span>MatchRounds</a>
+      <div class="head-actions">
+        <a class="ios-app-desktop" href="https://apps.apple.com/app/id6834881090" target="_blank" rel="noopener noreferrer">iOS app</a>
+      </div>
+    </div>
+  </header>
+  <div class="ios-app-promo shell"><a class="ios-app-mobile" href="https://apps.apple.com/app/id6834881090" target="_blank" rel="noopener noreferrer">Download iOS app</a></div>
+  <aside class="ad-rail ad-rail-left" aria-label="Advertisement"><span>Advertisement</span></aside>
+  <aside class="ad-rail ad-rail-right" aria-label="Advertisement"><span>Advertisement</span></aside>
+  <main class="shell">
+    <h1 id="page-title">Tennis Doubles Rotation Schedule Generator</h1>
+    <p class="page-intro">Schedule eight tennis players across two doubles courts. Set the session length and share the rotation.</p>
+    
+    <ol class="step-progress" aria-label="Schedule setup">
+      <li aria-current="step"><span class="step-number" aria-hidden="true">1</span>Players</li><li><span class="step-number" aria-hidden="true">2</span>Settings</li><li><span class="step-number" aria-hidden="true">3</span>Schedule</li>
+    </ol>
+    <div class="workspace wizard">
+      <section class="panel setup" id="setup">
+        <form id="setup-form" novalidate data-example="[&quot;Lucy&quot;,&quot;Alex&quot;,&quot;Maya&quot;,&quot;Sam&quot;,&quot;Sara&quot;,&quot;Jamie&quot;,&quot;Nora&quot;,&quot;Hugo&quot;]">
+          
+          <div id="participants-step" class="step-fields">
+            <h2 id="participants-title" tabindex="-1">Players and teams</h2>
+            <p id="names-hint" class="step-hint">One player or team per line.</p>
+            
+          <div class="names">
+            <label id="names-label" for="names" class="sr-only">Players or teams</label>
+            <textarea id="names" name="names" rows="5" maxlength="1200" aria-describedby="names-hint" required></textarea>
+            
+          </div>
+          </div>
+          <div id="settings-step" class="step-fields" hidden>
+            <h2 id="settings-title" tabindex="-1">Match settings</h2>
+            
+          <fieldset class="mode" aria-describedby="format-hint">
+            <legend class="sr-only">Format</legend>
+            <div class="mode-options">
+              <label><input type="radio" name="mode" value="rotation" checked><span>Rotating doubles</span></label>
+              <label><input type="radio" name="mode" value="round-robin"><span>Round robin</span></label>
+            </div>
+            <p id="format-hint" class="step-hint">Doubles with a new partner each round. 4 or more players.</p>
+          </fieldset>
+          <div class="settings">
+            <label class="field" for="courts"><span>Courts</span><input id="courts" name="courts" type="number" min="1" max="8" value="2" required></label>
+            <details id="timing" class="timing">
+              <summary>Timing<span id="timing-summary">18:00 · 15 min/match</span></summary>
+              <div class="fields">
+                <label class="field" for="start"><span>Start time</span><input id="start" name="start" type="time" value="18:00" required></label>
+                <label class="field" for="total"><span>Booking (min)</span><input id="total" name="total" type="number" min="1" max="480" value="105" required></label>
+                <label class="field" for="match"><span>Match (min)</span><input id="match" name="match" type="number" min="3" max="120" value="15" required></label>
+                <label class="field" for="pause"><span>Break (min)</span><input id="pause" name="pause" type="number" min="0" max="60" value="0" required></label>
+              </div>
+            </details>
+          </div>
+          </div>
+          <p id="form-error" class="notice" role="alert" hidden></p>
+          <div class="step-actions">
+            <button id="step-submit" class="button button-primary" type="submit">Continue</button>
+            <button id="example" class="example-button" type="button">Try an example</button>
+            <button id="back" class="example-button" type="button" hidden>Back</button>
+          </div>
+        </form>
+      </section>
+      <section class="panel results" id="results" aria-labelledby="results-title" hidden>
+        <div class="results-head">
+          <div><h2 id="results-title" tabindex="-1">Schedule</h2><p id="results-summary" class="step-hint"></p></div>
+        </div>
+        <p id="booking-note" class="notice" role="status" hidden></p>
+        <section id="rotation-check" class="rotation-check" hidden></section>
+        <div class="share-actions">
+          <button id="copy" class="button button-copy" type="button" disabled><span class="copy-icon" aria-hidden="true"></span>Copy for WhatsApp</button>
+          <button id="share-telegram" class="button button-copy" type="button" disabled>Share to Telegram</button>
+          <button id="send-telegram-bot" class="button button-copy" type="button" data-endpoint="https://matchrounds-telegram.match-planner.workers.dev/exports" disabled>Send to Telegram bot</button>
+        </div>
+        <p id="copy-note" class="notice" role="status" hidden></p>
+        <div id="telegram-bot-export" hidden><p id="telegram-bot-note" class="notice" role="status"></p><a id="telegram-bot-link" class="button button-copy" target="_blank" rel="noopener noreferrer" hidden>Open bot in Telegram</a></div>
+        <textarea id="copy-text" class="copy-text" rows="6" aria-label="Schedule to copy" readonly hidden></textarea>
+        <button id="edit-setup" class="example-button" type="button">Edit settings</button>
+        <div id="rounds" class="rounds"></div>
+        <details id="play-counts"><summary>Matches per participant</summary><ul id="counts"></ul></details>
+      </section>
+    </div>
+    <section class="guide schedule-guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">How to run a doubles rotation for eight tennis players</h2>
+    <p>Seven 15-minute rounds take 105 minutes. Allow 117 minutes with two-minute breaks between rounds.</p>
+    <div><button id="use-schedule-example" class="button button-copy" type="button" hidden>Use this schedule</button></div>
+    <table class="schedule-example">
+      <caption>Example schedule · 7 rounds · 14 matches · 105 min · Ends 19:45</caption>
+      <thead><tr><th scope="col">Round</th><th scope="col">Matches</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">1<small>18:00–18:15</small></th>
+          <td><ul>
+            <li><strong>Court 1</strong> <span>Hugo + Lucy vs Alex + Sam</span></li>
+            <li><strong>Court 2</strong> <span>Maya + Nora vs Sara + Jamie</span></li></ul></td>
+          
+        </tr>
+        <tr>
+          <th scope="row">2<small>18:15–18:30</small></th>
+          <td><ul>
+            <li><strong>Court 1</strong> <span>Hugo + Alex vs Maya + Sara</span></li>
+            <li><strong>Court 2</strong> <span>Sam + Lucy vs Jamie + Nora</span></li></ul></td>
+          
+        </tr>
+        <tr>
+          <th scope="row">3<small>18:30–18:45</small></th>
+          <td><ul>
+            <li><strong>Court 1</strong> <span>Hugo + Maya vs Sam + Jamie</span></li>
+            <li><strong>Court 2</strong> <span>Sara + Alex vs Nora + Lucy</span></li></ul></td>
+          
+        </tr>
+        <tr>
+          <th scope="row">4<small>18:45–19:00</small></th>
+          <td><ul>
+            <li><strong>Court 1</strong> <span>Hugo + Sam vs Sara + Nora</span></li>
+            <li><strong>Court 2</strong> <span>Jamie + Maya vs Lucy + Alex</span></li></ul></td>
+          
+        </tr>
+        <tr>
+          <th scope="row">5<small>19:00–19:15</small></th>
+          <td><ul>
+            <li><strong>Court 1</strong> <span>Hugo + Sara vs Jamie + Lucy</span></li>
+            <li><strong>Court 2</strong> <span>Nora + Sam vs Alex + Maya</span></li></ul></td>
+          
+        </tr>
+        <tr>
+          <th scope="row">6<small>19:15–19:30</small></th>
+          <td><ul>
+            <li><strong>Court 1</strong> <span>Hugo + Jamie vs Nora + Alex</span></li>
+            <li><strong>Court 2</strong> <span>Lucy + Sara vs Maya + Sam</span></li></ul></td>
+          
+        </tr>
+        <tr>
+          <th scope="row">7<small>19:30–19:45</small></th>
+          <td><ul>
+            <li><strong>Court 1</strong> <span>Hugo + Nora vs Lucy + Maya</span></li>
+            <li><strong>Court 2</strong> <span>Alex + Jamie vs Sam + Sara</span></li></ul></td>
+          
+        </tr>
+      </tbody>
+    </table>
+    <section class="rotation-check"><h3>Rotation check</h3>
+    <p class="rotation-summary">No repeated partners</p>
+    
+    <details>
+      <summary>View player breakdown</summary>
+      <table class="rotation-table" aria-label="Rotation check">
+        <thead><tr>
+          <th scope="col">Player</th><th scope="col">Matches</th>
+          <th scope="col">Sit-outs</th><th scope="col">Longest rest (rounds)</th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row">Lucy</th><td>7</td>
+          <td>0</td><td>0</td></tr>
+          <tr><th scope="row">Alex</th><td>7</td>
+          <td>0</td><td>0</td></tr>
+          <tr><th scope="row">Maya</th><td>7</td>
+          <td>0</td><td>0</td></tr>
+          <tr><th scope="row">Sam</th><td>7</td>
+          <td>0</td><td>0</td></tr>
+          <tr><th scope="row">Sara</th><td>7</td>
+          <td>0</td><td>0</td></tr>
+          <tr><th scope="row">Jamie</th><td>7</td>
+          <td>0</td><td>0</td></tr>
+          <tr><th scope="row">Nora</th><td>7</td>
+          <td>0</td><td>0</td></tr>
+          <tr><th scope="row">Hugo</th><td>7</td>
+          <td>0</td><td>0</td></tr></tbody>
+      </table>
+      
+    </details></section>
+    <p>Each player partners with the other seven once and faces each twice.</p>
+  </section>
+    <nav class="guide related-guides" aria-labelledby="contextual-schedules-title">
+    <h2 id="contextual-schedules-title">Find your next setup</h2>
+    <p>Compare two-court doubles with smaller groups.</p>
+    <ul class="examples"><li><a href="/matchrounds-site/badminton-two-courts/">Badminton Schedule for Two Courts</a></li><li><a href="/matchrounds-site/padel-5-players/">Padel Americano for 5 Players</a></li><li><a href="/matchrounds-site/pickleball-7-players/">Pickleball Rotation for 7 Players</a></li></ul>
+  </nav>
+    <nav class="guide related-guides" aria-labelledby="related-guides-title">
+      <h2 id="related-guides-title">Explore more schedules</h2>
+      <ul class="examples"><li><a href="/matchrounds-site/padel-5-players/">Padel Americano for 5 Players</a></li><li><a href="/matchrounds-site/pickleball-7-players/">Pickleball Rotation for 7 Players</a></li><li><a href="/matchrounds-site/badminton-two-courts/">Badminton Schedule for Two Courts</a></li><li><a href="/matchrounds-site/6-team-round-robin/">6-Team Round Robin Schedule</a></li><li><a href="/matchrounds-site/table-tennis-round-robin/">Table Tennis Round Robin Schedule</a></li><li><a href="/matchrounds-site/squash-round-robin/">Squash Round Robin Schedule</a></li><li><a href="/matchrounds-site/volleyball-round-robin/">Volleyball Round Robin Schedule</a></li></ul>
+    </nav>
+    <section class="guide ad-grid" aria-label="Advertisement">
+    <div class="ad-slot ad-slot-1" aria-label="Advertisement, 300 by 250 pixels"><span class="ad-label">Advertisement</span><span class="ad-size">300 × 250</span></div><div class="ad-slot ad-slot-2" aria-label="Advertisement, 300 by 250 pixels"><span class="ad-label">Advertisement</span><span class="ad-size">300 × 250</span></div><div class="ad-slot ad-slot-3" aria-label="Advertisement, 300 by 250 pixels"><span class="ad-label">Advertisement</span><span class="ad-size">300 × 250</span></div>
+  </section>
+    <noscript><p class="notice">Enable JavaScript to generate a schedule.</p></noscript>
+  </main>
+  <footer class="shell privacy">
+    <div class="privacy-actions">
+      <nav class="site-info-links" aria-label="Site information"><a href="/matchrounds-site/privacy/">Privacy Policy</a><a href="/matchrounds-site/support/">Support</a></nav>
+      <button class="example-button" id="analytics-preferences" type="button" aria-haspopup="dialog" aria-controls="analytics-settings" hidden>Cookie settings</button>
+    </div>
+  </footer>
+  <dialog class="cookie-dialog" id="analytics-settings" aria-labelledby="analytics-title" aria-describedby="analytics-description">
+    <button class="cookie-close" id="decline-analytics" type="button" aria-label="Reject cookies and close"><span aria-hidden="true">×</span></button>
+    <h2 id="analytics-title" tabindex="-1" autofocus>Analytics cookies</h2>
+    <p id="analytics-description">We use Google Analytics cookies to measure visits and usage. Allow cookies to use the schedule generator. You can change your choice in Cookie settings.</p>
+    <button class="button button-copy" id="allow-analytics" type="button">Allow cookies</button>
+    <nav class="site-info-links" aria-label="Site information"><a href="/matchrounds-site/privacy/">Privacy Policy</a><a href="/matchrounds-site/support/">Support</a></nav>
+  </dialog>
+  <dialog class="cookie-dialog" id="analytics-required" aria-labelledby="analytics-required-title" aria-describedby="analytics-required-description">
+    <h2 id="analytics-required-title" tabindex="-1" autofocus>Cookies required</h2>
+    <p id="analytics-required-description">Allow Google Analytics cookies to use the schedule generator.</p>
+    <button class="button button-copy" id="allow-analytics-and-continue" type="button">Allow cookies</button>
+    <nav class="site-info-links" aria-label="Site information"><a href="/matchrounds-site/privacy/">Privacy Policy</a><a href="/matchrounds-site/support/">Support</a></nav>
+  </dialog>
+</body>
+</html>

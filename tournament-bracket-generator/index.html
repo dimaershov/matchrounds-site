@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-region-endpoint="https://matchrounds-telegram.match-planner.workers.dev/region">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create a knockout bracket for 2–32 players or teams. Choose random or manual seeding, handle BYEs, enter results, and save or share your tournament.">
+  <meta name="theme-color" content="#291c2d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MatchRounds">
+  <meta property="og:title" content="Tournament Bracket Generator">
+  <meta property="og:description" content="Create a knockout bracket for 2–32 players or teams. Choose random or manual seeding, handle BYEs, enter results, and save or share your tournament.">
+  <link rel="canonical" href="https://dimaershov.github.io/matchrounds-site/tournament-bracket-generator/">
+  <meta property="og:url" content="https://dimaershov.github.io/matchrounds-site/tournament-bracket-generator/">
+  <title>Tournament Bracket Generator | MatchRounds</title>
+  
+  <link rel="icon" type="image/svg+xml" href="/matchrounds-site/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/matchrounds-site/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" sizes="180x180" href="/matchrounds-site/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/matchrounds-site/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/matchrounds-site/icon-512.png">
+  <meta property="og:image" content="https://dimaershov.github.io/matchrounds-site/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MatchRounds — round robin and rotating partners, ready to share with your players">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/matchrounds-site/styles.css?v=3831ba4204a8">
+  <script type="module" src="/matchrounds-site/bracket-app.js?v=3831ba4204a8"></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="shell head-inner">
+      <a class="brand" href="/matchrounds-site/"><span class="brand-mark" aria-hidden="true"></span>MatchRounds</a>
+      <div class="head-actions">
+        <a class="ios-app-desktop" href="https://apps.apple.com/app/id6834881090" target="_blank" rel="noopener noreferrer">iOS app</a>
+      </div>
+    </div>
+  </header>
+  <div class="ios-app-promo shell"><a class="ios-app-mobile" href="https://apps.apple.com/app/id6834881090" target="_blank" rel="noopener noreferrer">Download iOS app</a></div>
+  <aside class="ad-rail ad-rail-left" aria-label="Advertisement"><span>Advertisement</span></aside>
+  <aside class="ad-rail ad-rail-right" aria-label="Advertisement"><span>Advertisement</span></aside>
+  <main class="shell bracket-page">
+    <h1 id="page-title">Tournament Bracket Generator</h1>
+    <p class="page-intro">Create a knockout bracket for 2–32 players or teams. Enter results to find the winner.</p>
+    <a class="example-button" href="/matchrounds-site/">All match formats</a>
+    <div class="bracket-workspace">
+      <section class="panel" aria-labelledby="bracket-setup-title">
+        <h2 id="bracket-setup-title">Players and teams</h2>
+        <form id="bracket-form">
+          <label for="bracket-names">Players or teams, one per line</label>
+          <textarea id="bracket-names" rows="6" maxlength="1500" required aria-describedby="bracket-seed-hint"></textarea>
+          <label class="field" for="bracket-seeding"><span>Draw</span>
+            <select id="bracket-seeding">
+              <option value="random">Random draw</option>
+              <option value="manual">Manual seeding · list order</option>
+            </select>
+          </label>
+          <p class="step-hint" id="bracket-seed-hint">Manual seeding follows list order. Empty slots are byes.</p>
+          <button class="button button-primary" type="submit">Create bracket</button>
+        </form>
+        <details class="bracket-saved">
+          <summary>Saved tournaments</summary>
+          <p class="step-hint">Saved on this browser. Export JSON to move a tournament to another device.</p>
+          <ul id="bracket-library" class="bracket-library"></ul>
+          <div class="share-actions">
+            <label class="button button-copy" for="bracket-import">Import JSON</label>
+            <input id="bracket-import" type="file" accept=".json,application/json">
+            <button class="example-button" id="bracket-backup" type="button">Download saved data</button>
+            <button class="example-button" id="bracket-clear-storage" type="button">Clear saved tournaments</button>
+          </div>
+        </details>
+      </section>
+      <p class="notice" id="bracket-message" role="status" tabindex="-1" hidden></p>
+      <section class="panel" id="bracket-result" aria-labelledby="bracket-title" hidden>
+        <h2 id="bracket-title" tabindex="-1">Your bracket</h2>
+        <p class="step-hint" id="bracket-save-status" role="status"></p>
+        <div class="share-actions bracket-actions">
+          <button class="button button-copy" id="bracket-save" type="button">Save tournament</button>
+          <button class="button button-copy" id="bracket-share" type="button">Share text</button>
+          <button class="button button-copy" id="bracket-json" type="button">Export JSON</button>
+          <button class="example-button" id="bracket-reset" type="button">Reset results</button>
+        </div>
+        <textarea id="bracket-manual-copy" rows="8" readonly aria-label="Bracket text to copy" hidden></textarea>
+        <label class="bracket-round-select" for="bracket-round-select">Round
+          <select id="bracket-round-select"></select>
+        </label>
+        <div id="bracket-board"></div>
+      </section>
+    </div>
+    <section class="guide schedule-guide" aria-labelledby="bracket-how-title">
+      <h2 id="bracket-how-title">Knockout brackets</h2>
+      <p>Choose a random draw or seed the players and teams by list order. Winners advance until one champion remains.</p>
+      <h3>A five-player example</h3>
+      <p>Five players fill eight bracket slots. Seeds 1–3 get byes. Seed 4 plays seed 5, and the winner meets seed 1. Seeds 2 and 3 meet in the other semifinal.</p>
+      <h3>Correcting a result</h3>
+      <p>Edit a result to change the winner or score. Later results that depend on a changed winner are cleared.</p>
+      <h3>Saving and sharing</h3>
+      <p>Tournaments save in this browser. Export JSON to move one to another device, or share the bracket text with another app.</p>
+    </section>
+    <nav class="guide related-guides" aria-label="Other match formats">
+      <h2>Need everyone to keep playing?</h2>
+      <ul class="examples">
+        <li><a href="/matchrounds-site/6-team-round-robin/">Six-team round robin</a></li>
+        <li><a href="/matchrounds-site/padel-5-players/">Five-player padel rotation</a></li>
+        <li><a href="/matchrounds-site/pickleball-7-players/">Seven-player pickleball rotation</a></li>
+      </ul>
+    </nav>
+    <section class="guide ad-grid" aria-label="Advertisement">
+      <div class="ad-slot ad-slot-1" aria-label="Advertisement, 300 by 250 pixels"><span class="ad-label">Advertisement</span><span class="ad-size">300 × 250</span></div><div class="ad-slot ad-slot-2" aria-label="Advertisement, 300 by 250 pixels"><span class="ad-label">Advertisement</span><span class="ad-size">300 × 250</span></div><div class="ad-slot ad-slot-3" aria-label="Advertisement, 300 by 250 pixels"><span class="ad-label">Advertisement</span><span class="ad-size">300 × 250</span></div>
+    </section>
+    <noscript><p class="notice">Enable JavaScript to create and manage a bracket. The example and instructions are available above.</p></noscript>
+    <dialog class="cookie-dialog bracket-result-dialog" id="bracket-result-dialog" aria-labelledby="bracket-edit-title">
+      <form id="bracket-score-form">
+        <h2 id="bracket-edit-title">Match result</h2>
+        <fieldset id="bracket-winner-options"><legend>Winner</legend></fieldset>
+        <div class="fields" id="bracket-scores"></div>
+        <p class="step-hint">Scores are optional.</p>
+        <p class="notice" id="bracket-score-error" role="alert" hidden></p>
+        <div class="share-actions">
+          <button class="button button-primary" type="submit">Save result</button>
+          <button class="example-button" id="bracket-remove-result" type="button">Clear result</button>
+          <button class="example-button" id="bracket-cancel-result" type="button">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <footer class="shell privacy">
+    <div class="privacy-actions">
+      <nav class="site-info-links" aria-label="Site information"><a href="/matchrounds-site/privacy/">Privacy Policy</a><a href="/matchrounds-site/support/">Support</a></nav>
+      <button class="example-button" id="analytics-preferences" type="button" aria-haspopup="dialog" aria-controls="analytics-settings" hidden>Cookie settings</button>
+    </div>
+  </footer>
+  <dialog class="cookie-dialog" id="analytics-settings" aria-labelledby="analytics-title" aria-describedby="analytics-description">
+    <button class="cookie-close" id="decline-analytics" type="button" aria-label="Reject cookies and close"><span aria-hidden="true">×</span></button>
+    <h2 id="analytics-title" tabindex="-1" autofocus>Analytics cookies</h2>
+    <p id="analytics-description">We use Google Analytics cookies to measure visits and usage. Allow cookies to use the schedule generator. You can change your choice in Cookie settings.</p>
+    <button class="button button-copy" id="allow-analytics" type="button">Allow cookies</button>
+    <nav class="site-info-links" aria-label="Site information"><a href="/matchrounds-site/privacy/">Privacy Policy</a><a href="/matchrounds-site/support/">Support</a></nav>
+  </dialog>
+  <dialog class="cookie-dialog" id="analytics-required" aria-labelledby="analytics-required-title" aria-describedby="analytics-required-description">
+    <h2 id="analytics-required-title" tabindex="-1" autofocus>Cookies required</h2>
+    <p id="analytics-required-description">Allow Google Analytics cookies to use the schedule generator.</p>
+    <button class="button button-copy" id="allow-analytics-and-continue" type="button">Allow cookies</button>
+    <nav class="site-info-links" aria-label="Site information"><a href="/matchrounds-site/privacy/">Privacy Policy</a><a href="/matchrounds-site/support/">Support</a></nav>
+  </dialog>
+</body>
+</html>

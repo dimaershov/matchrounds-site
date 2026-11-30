@@ -1,0 +1,10 @@
+https://dimaershov.github.io/matchrounds-site/
+https://dimaershov.github.io/matchrounds-site/padel-5-players/
+https://dimaershov.github.io/matchrounds-site/pickleball-7-players/
+https://dimaershov.github.io/matchrounds-site/badminton-two-courts/
+https://dimaershov.github.io/matchrounds-site/6-team-round-robin/
+https://dimaershov.github.io/matchrounds-site/tennis-doubles-rotation/
+https://dimaershov.github.io/matchrounds-site/table-tennis-round-robin/
+https://dimaershov.github.io/matchrounds-site/squash-round-robin/
+https://dimaershov.github.io/matchrounds-site/volleyball-round-robin/
+https://dimaershov.github.io/matchrounds-site/tournament-bracket-generator/

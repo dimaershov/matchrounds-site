@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dimaershov.github.io/matchrounds-site/sitemap.xml
